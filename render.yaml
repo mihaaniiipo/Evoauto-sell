@@ -1,0 +1,29 @@
+services:
+  - type: worker
+    name: autosell-donut
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: ADMIN_CHANNEL_ID
+        sync: false
+      - key: ADMIN_ROLE_ID
+        sync: false
+      - key: RATE_PER_B
+        value: "11"
+      - key: MIN_SELL_MILLIONS
+        value: "500"
+      - key: MAX_SELL_BILLIONS
+        value: "5"
+      - key: RECIPIENT_IGN
+        value: evowho
+      - key: DB_PATH
+        value: /var/data/autosell.sqlite
