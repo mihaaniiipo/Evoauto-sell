@@ -61,10 +61,10 @@ function makePanelEmbed() {
     .setTitle("AutoSeller")
     .setColor(0x5865F2)
     .setDescription(
-      "```Set your IGN and LTC address using Settings```\n\n" +
+      "```Set your IGN and LTC & UPI address using Settings```\n\n" +
       "**Click Sell and use the exact command shown in the private reply**\n" +
       "**Pay from the same IGN you saved in Settings**\n" +
-      "**Payout requests require admin verification and approval**\n" +
+      "**Payout requests require verification and approval**\n" +
       `**Minimum ${config.minSellMillions}M**`
     )
     .addFields(
