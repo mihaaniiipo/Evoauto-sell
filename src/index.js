@@ -69,7 +69,7 @@ function makePanelEmbed() {
     )
     .addFields(
       { name: "Current Rate -", value: "```$" + config.ratePerB + " per 1B```", inline: false },
-      { name: "Paid Out In -", value: "```Litecoin (LTC)```", inline: false },
+      { name: "Paid Out In -", value: "```Litecoin (LTC) & UPI```", inline: false },
       { name: "USD Balance -", value: "```221$```", inline: false },
       { name: "Max Sell -", value: "```" + config.maxSellBillions + "B```", inline: false }
     )
