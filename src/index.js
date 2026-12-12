@@ -27,7 +27,8 @@ function amountToMillions(input) {
   if (!match) throw new Error("Use an amount like 500M, 750M, 1B or 1.5B.");
 
   const value = Number(match[1]);
-  const millions = value * (match[2] === "B" ? 1000 : 1);
+  const rawMillions = value * (match[2] === "B" ? 1000 : 1);
+  const millions = Math.round(rawMillions * 1e6) / 1e6; // avoid float error, e.g. 1.1B
 
   if (!Number.isSafeInteger(millions)) {
     throw new Error("Amount must be a whole number of millions.");
@@ -70,7 +71,7 @@ function makePanelEmbed() {
       { name: "Current Rate -", value: `\`$${config.ratePerB} per 1B\``, inline: false },
       { name: "Paid Out In -", value: "```Litecoin (LTC)```", inline: false },
       { name: "USD Balance -", value: "```231$```", inline: false },
-      { name: "Max Sell -", value: "```5B```", inline: false }
+      { name: "Max Sell -", value: `\`\`\`${config.maxSellBillions}B\`\`\``, inline: false }
     )
     .setFooter({ text: "AutoSell DONUT • Choose an option below" });
 }
@@ -383,13 +384,20 @@ client.on(Events.InteractionCreate, async interaction => {
   }
 });
 
-client.login(config.token);
+process.on("unhandledRejection", error => console.error("Unhandled rejection:", error));
+client.on(Events.Error, error => console.error("Client error:", error));
+client.login(config.token).catch(error => {
+  console.error("Discord login failed:", error.message);
+  process.exit(1);
+});
 
 process.on("SIGINT", () => {
+  client.destroy();
   db.close();
   process.exit(0);
 });
 process.on("SIGTERM", () => {
+  client.destroy();
   db.close();
   process.exit(0);
 });
