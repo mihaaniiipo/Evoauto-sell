@@ -70,7 +70,7 @@ function makePanelEmbed() {
       { name: "Current Rate -", value: `\`$${config.ratePerB} per 1B\``, inline: false },
       { name: "Paid Out In -", value: "```Litecoin (LTC)```", inline: false },
       { name: "USD Balance -", value: "```231$```", inline: false },
-      { name: "Max Sell -", value: "```5B```", inline: false }
+      { name: "Max Sell -", value: `\`${config.maxSellBillions}B\``, inline: false }
     )
     .setFooter({ text: "AutoSell DONUT • Choose an option below" });
 }
