@@ -68,10 +68,10 @@ function makePanelEmbed() {
       `**Minimum ${config.minSellMillions}M**`
     )
     .addFields(
-      { name: "Current Rate -", value: `\`$${config.ratePerB} per 1B\``, inline: false },
+      { name: "Current Rate -", value: "```$" + config.ratePerB + " per 1B```", inline: false },
       { name: "Paid Out In -", value: "```Litecoin (LTC)```", inline: false },
       { name: "USD Balance -", value: "```231$```", inline: false },
-      { name: "Max Sell -", value: `\`${config.maxSellBillions}B\``, inline: false }
+      { name: "Max Sell -", value: "```" + config.maxSellBillions + "B```", inline: false }
     )
     .setFooter({ text: "AutoSell DONUT • Choose an option below" });
 }
